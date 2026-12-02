@@ -8,7 +8,7 @@ const TEMPLATES_DATA = [
     id: "prop-01",
     category: "proposal",
     name: "Shovakobi Special",
-    nameBn: "সভাকবি স্পেশাল",
+    nameBn: "সভাকবি স্পেশাল surprise",
     price: 999,
     isPopular: true,
     image: "assets/templates/proposal/proposal-01.jpg",
