@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OopsWish — Spread Love, Share Happiness ♡</title>
+  <meta name="description" content="Personalized Digital Surprise Websites and Custom Keepsake Gifts in Bangladesh. Spread love and share happiness.">
+  
+  <!-- Fonts: Hind Siliguri for Bengali, Poppins for English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-lang="bn">
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="brand-logo" aria-label="OopsWish Home">
+        <span class="logo-heart">♡</span>
+        <span class="logo-text">Oops<span>Wish</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="#hero" data-i18n="navHome">হোম</a>
+        <a href="#templates" data-i18n="navTemplates">ডিজাইনসমূহ</a>
+        <a href="#frames" data-i18n="navFrame">ফ্রি ফ্রেম</a>
+        <a href="#features" data-i18n="navFeatures">ফিচারসমূহ</a>
+        <a href="#how-it-works" data-i18n="navHowItWorks">কীভাবে কাজ করে</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Language Switcher -->
+        <div class="lang-switch-box">
+          <button id="langBtnBn" class="lang-btn active" onclick="setLanguage('bn')">বাংলা</button>
+          <span class="lang-divider">|</span>
+          <button id="langBtnEn" class="lang-btn" onclick="setLanguage('en')">English</button>
+        </div>
+
+        <a href="#templates" class="btn btn-primary nav-cta" data-i18n="navOrderNow">অর্ডার করুন</a>
+
+        <!-- Mobile Menu Hamburger -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero" class="mobile-nav-link" data-i18n="navHome">হোম</a>
+      <a href="#templates" class="mobile-nav-link" data-i18n="navTemplates">ডিজাইনসমূহ</a>
+      <a href="#frames" class="mobile-nav-link" data-i18n="navFrame">ফ্রি ফ্রেম</a>
+      <a href="#features" class="mobile-nav-link" data-i18n="navFeatures">ফিচারসমূহ</a>
+      <a href="#how-it-works" class="mobile-nav-link" data-i18n="navHowItWorks">কীভাবে কাজ করে</a>
+      <a href="#templates" class="btn btn-primary mobile-order-btn" data-i18n="navOrderNow">অর্ডার করুন</a>
+      <div class="mobile-lang-row">
+        <span>Language / ভাষা:</span>
+        <div class="lang-switch-box">
+          <button class="lang-btn active" onclick="setLanguage('bn')">বাংলা</button>
+          <span class="lang-divider">|</span>
+          <button class="lang-btn" onclick="setLanguage('en')">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <span class="hero-badge" data-i18n="heroBadge">ডিজিটাল সারপ্রাইজ উপহার ♡</span>
+        <h1 class="hero-title" data-i18n="heroTitle">কিছু অনুভূতি, শুধু বিশেষ একজনের জন্য। ♡</h1>
+        <p class="hero-desc" data-i18n="heroDesc">
+          ছবি, গান, ভিডিও ও নিজের মনের কথায় তৈরি করুন একটি ইউনিক Digital Surprise Website। প্রিয় মানুষের বিশেষ মুহূর্তকে করে তুলুন স্মরণীয়।
+        </p>
+        <div class="hero-buttons">
+          <a href="#templates" class="btn btn-primary hero-cta-btn" data-i18n="heroCtaTemplates">ডিজাইনগুলো দেখুন</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TEMPLATES SECTION ==================== -->
+  <section class="templates-section" id="templates">
+    <div class="container">
+      <div class="section-heading text-center">
+        <h2 class="section-title" data-i18n="templatesTitle">আপনার পছন্দের ডিজাইন বেছে নিন ♡</h2>
+        <p class="section-subtitle" data-i18n="templatesSubtitle">প্রতিটি ডিজাইনের লাইভ ডেমো দেখে সরাসরি অর্ডার করুন।</p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="category-filter-bar">
+        <button class="filter-btn active" data-filter="proposal" data-i18n="filterProposal">Proposal (প্রপোজাল)</button>
+        <button class="filter-btn" data-filter="all" data-i18n="filterAll">সবগুলো</button>
+        <button class="filter-btn" data-filter="birthday" data-i18n="filterBirthday">Birthday (বার্থডে)</button>
+        <button class="filter-btn" data-filter="anniversary" data-i18n="filterAnniversary">Anniversary (অ্যানিভার্সারি)</button>
+      </div>
+
+      <!-- 9 Dynamic Template Cards -->
+      <div class="templates-grid" id="templatesGrid">
+        <!-- Rendered by templates.js & main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FREE PRINT-READY FRAMES ==================== -->
+  <section class="frames-section" id="frames">
+    <div class="container">
+      <div class="section-heading text-center">
+        <h2 class="section-title" data-i18n="framesTitle">ফ্রি প্রিন্ট-রেডি ফ্রেম আর্ট কালেকশন</h2>
+        <p class="section-subtitle" data-i18n="framesSubtitle">প্রতিটি Customized Website-এর সাথে উপহার পাবেন একটি সুন্দর Personalized Print-Ready Frame Design, যা আপনি নিজেই প্রিন্ট করে রাখতে পারবেন।</p>
+      </div>
+
+      <!-- Frame Gallery with Center Hub -->
+      <div class="frames-showcase-wrapper">
+        <div class="floating-center-badge">
+          <div class="center-badge-inner">
+            <span class="center-sparkle">✦</span>
+            <strong data-i18n="freeFrameCenterText">FREE FRAME</strong>
+            <small data-i18n="withWebsiteText">With Website</small>
+          </div>
+        </div>
+
+        <div class="frames-grid">
+          <button type="button" class="frame-card" aria-label="View frame 1 large">
+            <span class="frame-inner-border">
+              <img src="assets/frames/frame-01.jpg" alt="OopsWish Printable Frame 01" loading="lazy">
+            </span>
+            <span class="frame-zoom-hint" aria-hidden="true">🔍</span>
+          </button>
+          <button type="button" class="frame-card" aria-label="View frame 2 large">
+            <span class="frame-inner-border">
+              <img src="assets/frames/frame-02.jpg" alt="OopsWish Printable Frame 02" loading="lazy">
+            </span>
+            <span class="frame-zoom-hint" aria-hidden="true">🔍</span>
+          </button>
+          <button type="button" class="frame-card" aria-label="View frame 3 large">
+            <span class="frame-inner-border">
+              <img src="assets/frames/frame-03.jpg" alt="OopsWish Printable Frame 03" loading="lazy">
+            </span>
+            <span class="frame-zoom-hint" aria-hidden="true">🔍</span>
+          </button>
+          <button type="button" class="frame-card" aria-label="View frame 4 large">
+            <span class="frame-inner-border">
+              <img src="assets/frames/frame-04.jpg" alt="OopsWish Printable Frame 04" loading="lazy">
+            </span>
+            <span class="frame-zoom-hint" aria-hidden="true">🔍</span>
+          </button>
+          <button type="button" class="frame-card" aria-label="View frame 5 large">
+            <span class="frame-inner-border">
+              <img src="assets/frames/frame-05.jpg" alt="OopsWish Printable Frame 05" loading="lazy">
+            </span>
+            <span class="frame-zoom-hint" aria-hidden="true">🔍</span>
+          </button>
+          <button type="button" class="frame-card" aria-label="View frame 6 large">
+            <span class="frame-inner-border">
+              <img src="assets/frames/frame-06.jpg" alt="OopsWish Printable Frame 06" loading="lazy">
+            </span>
+            <span class="frame-zoom-hint" aria-hidden="true">🔍</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Frame Notice Box -->
+      <div class="frame-notice-card">
+        <div class="notice-icon">🖼️</div>
+        <div class="notice-text">
+          <strong data-i18n="frameNoticeStrong">বাস্তব প্রিন্টেড ফ্রেম অপশন:</strong>
+          <span data-i18n="frameNoticeText">ডিজিটাল প্রিন্ট-রেডি আর্টটি সম্পূর্ণ ফ্রি। আপনি চাইলে OopsWish থেকে ৳৩৯৯ অতিরিক্ত মূল্যে ডেলিভারি সহ সরাসরি প্রিমিয়াম কাঠের ফ্রেমে প্রিন্ট করা কপি অর্ডার করতে পারবেন।</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES SHOWCASE ==================== -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-heading text-center">
+        <h2 class="section-title" data-i18n="featuresTitle">আপনার সারপ্রাইজে থাকবে বিশেষ কিছু মুহূর্ত ♡</h2>
+        <p class="section-subtitle" data-i18n="featuresSubtitle">শুধু একটি সাধারণ উইশ নয়, এটি একটি স্মরণীয় ডিজিটাল অনুভূতি।</p>
+      </div>
+
+      <div class="features-group-grid" id="featuresContainer">
+        <!-- Rendered by main.js from features.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOW IT WORKS ==================== -->
+  <section class="how-it-works-section" id="how-it-works">
+    <div class="container">
+      <div class="section-heading text-center">
+        <h2 class="section-title" data-i18n="howItWorksTitle">মাত্র ৩টি ধাপে আপনার সারপ্রাইজ তৈরি করুন</h2>
+        <p class="section-subtitle" data-i18n="howItWorksSubtitle">কোনো জটিলতা নেই, আমরা পুরো কাজটি সহজ করে দিয়েছি।</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-icon-wrap">🎨</div>
+          <h3 data-i18n="step1Title">১. পছন্দের ডিজাইন বেছে নিন</h3>
+          <p data-i18n="step1Desc">লাইভ ডেমো দেখে আপনার বাজেট ও পছন্দ অনুযায়ী সেরা টেমপ্লেটটি সিলেক্ট করুন।</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-icon-wrap">📝</div>
+          <h3 data-i18n="step2Title">২. তথ্য দিয়ে অর্ডার করুন</h3>
+          <p data-i18n="step2Desc">আপনার নাম, হোয়াটসঅ্যাপ নম্বর এবং জিমেইল প্রদান করে অর্ডার সাবমিট করুন।</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-icon-wrap">📞</div>
+          <h3 data-i18n="step3Title">৩. আমরা যোগাযোগ করব</h3>
+          <p data-i18n="step3Desc">আমরা ফোনে যোগাযোগ করে আপনার ছবি ও মেসেজ সংগ্রহ করে সারপ্রাইজটি বানিয়ে দেব।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RECIPIENT RESPONSE EXPLAINER ==================== -->
+  <section class="reply-explainer-section">
+    <div class="container">
+      <div class="reply-card">
+        <div class="reply-content">
+          <span class="sub-badge" data-i18n="emotionalBadge">Emotional Feature</span>
+          <h3 data-i18n="replySectionTitle">রেসিপিয়েন্ট কীভাবে প্রতিক্রিয়া জানাবেন?</h3>
+          <p data-i18n="replySectionDesc">
+            আপনার প্রিয় মানুষ সারপ্রাইজ ওয়েবসাইট দেখার পর সরাসরি 'Yes', 'Think' কিংবা নিজের অনুভূতি লিখে রিপ্লাই দিতে পারবেন, যা সরাসরি আপনার জিমেইলে চলে আসবে।
+          </p>
+        </div>
+        <div class="reply-demo-pill">
+          <span class="pill-btn yes">Yes! ♡</span>
+          <span class="pill-btn think">Need Time 🤔</span>
+          <span class="pill-btn write">Custom Message 💌</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#hero" class="brand-logo footer-logo">
+          <span class="logo-heart">♡</span>
+          <span class="logo-text">Oops<span>Wish</span></span>
+        </a>
+        <p class="footer-tagline">ভালোবাসা ও যত্নে তৈরি ♡</p>
+        <p class="footer-desc" data-i18n="footerDesc">
+          OopsWish — ভালোবাসার মানুষের জন্য স্মরণীয় ডিজিটাল অনুভূতি ও উপহার তৈরির প্ল্যাটফর্ম।
+        </p>
+      </div>
+
+      <div class="footer-contact">
+        <h4 data-i18n="footerConnectTitle">Connect</h4>
+        <p>WhatsApp: <a href="https://wa.me/8801569136184" target="_blank" rel="noopener">+880 1569-136184</a></p>
+        <p>Facebook: <a href="https://facebook.com/oopswish" target="_blank" rel="noopener">OopsWish Official</a></p>
+        <p>Service: Whole Bangladesh Delivery</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p data-i18n="copyrightText">© 2026 all copy rights reserved Made with love in Bangladesh.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ORDER MODAL ==================== -->
+  <div class="modal-overlay" id="orderModal" aria-hidden="true" role="dialog">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+
+      <!-- Form View -->
+      <div id="modalFormView">
+        <h3 class="modal-title" data-i18n="modalTitle">সারপ্রাইজ অর্ডার কনফার্মেশন</h3>
+
+        <!-- Auto Populated Template Info -->
+        <div class="order-template-summary">
+          <div class="summary-line">
+            <span data-i18n="summaryTemplate">নির্বাচিত ডিজাইন:</span>
+            <strong id="modalTemplateName">—</strong>
+          </div>
+          <div class="summary-line">
+            <span data-i18n="summaryCategory">ক্যাটাগরি:</span>
+            <span id="modalTemplateCategory">—</span>
+          </div>
+          <div class="summary-line">
+            <span data-i18n="summaryBasePrice">ওয়েবসাইটের মূল্য:</span>
+            <strong id="modalTemplatePrice">৳০</strong>
+          </div>
+          <div class="summary-demo-link">
+            <a href="#" target="_blank" id="modalDemoLink" rel="noopener" data-i18n="modalDemoPreview">🔍 Live Preview দেখুন</a>
+          </div>
+        </div>
+
+        <form id="orderForm" novalidate>
+          <input type="hidden" id="fieldTemplateId" name="templateId">
+          <input type="hidden" id="fieldTemplateName" name="templateName">
+          <input type="hidden" id="fieldCategory" name="category">
+          <input type="hidden" id="fieldBasePrice" name="basePrice">
+          <input type="hidden" id="fieldDemoUrl" name="demoUrl">
+
+          <!-- Customer Name -->
+          <div class="form-group">
+            <label for="customerName" data-i18n="lblCustomerName">আপনার নাম</label>
+            <input type="text" id="customerName" name="customerName" placeholder="যেমন: তানভীর আহমেদ" data-i18n-ph="placeholderName" required>
+            <span class="field-error" id="errCustomerName"></span>
+          </div>
+
+          <!-- WhatsApp Number -->
+          <div class="form-group">
+            <label for="whatsappNumber" data-i18n="lblWhatsapp">হোয়াটসঅ্যাপ অথবা ফোন নম্বর (বাংলাদেশ)</label>
+            <input type="tel" id="whatsappNumber" name="whatsappNumber" placeholder="01XXXXXXXXX" data-i18n-ph="placeholderWhatsapp" required>
+            <span class="field-error" id="errWhatsapp"></span>
+          </div>
+
+          <!-- Physical Frame Checkbox Addon -->
+          <div class="form-checkbox-card">
+            <label class="checkbox-container">
+              <input type="checkbox" id="physicalFrameCheckbox" name="physicalFrame">
+              <span class="checkmark"></span>
+              <span class="checkbox-text" data-i18n="frameAddonLabel">
+                আমি প্রিন্টেড ও ফ্রেম করা কপি নিতে চাই <strong>(+৳৩৯৯ + Delivery Charge)</strong>
+              </span>
+            </label>
+          </div>
+
+          <!-- Dynamic Price Calculation Breakdown -->
+          <div class="price-breakdown-card">
+            <div class="calc-row">
+              <span data-i18n="summaryFramePrice">ফিজিক্যাল ফ্রেম:</span>
+              <span id="modalFrameCalc">৳০</span>
+            </div>
+            <div class="calc-row">
+              <span data-i18n="summaryDelivery">ডেলিভারি চার্জ:</span>
+              <span class="delivery-status-note" data-i18n="deliveryPendingText">পরবর্তীতে নিশ্চিত করা হবে</span>
+            </div>
+            <div class="calc-row total-row">
+              <span data-i18n="summaryTotal">মোট মূল্য (ডেলিভারি ব্যতীত):</span>
+              <strong id="modalTotalPrice">৳০</strong>
+            </div>
+          </div>
+
+          <!-- Submission Feedback Alert -->
+          <div class="form-alert" id="formAlert" style="display:none;"></div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+            <span id="submitBtnText" data-i18n="btnSubmitOrder">অর্ডার কনফার্ম করুন ♡</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Success View (Shown after backend confirms) -->
+      <div id="modalSuccessView" style="display:none;" class="text-center">
+        <div class="success-icon">🎉</div>
+        <h3 class="success-title" data-i18n="successTitle">আপনার অর্ডারটি সফলভাবে জমা হয়েছে! ♡</h3>
+        <p class="success-msg" data-i18n="successMsg">আমরা খুব শীঘ্রই আপনার সাথে ফোনে ও হোয়াটসঅ্যাপে যোগাযোগ করব।</p>
+        
+        <div class="order-id-badge">
+          <span data-i18n="orderIdLabel">আপনার অর্ডার আইডি:</span>
+          <strong id="confirmedOrderId">OW-0000</strong>
+        </div>
+
+        <button class="btn btn-primary" onclick="closeOrderModal()" data-i18n="modalClose">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FRAME LIGHTBOX (click to view big) ==================== -->
+  <div class="frame-lightbox" id="frameLightbox" aria-hidden="true" role="dialog" aria-label="Frame preview">
+    <button class="frame-lightbox-close" id="frameLightboxClose" aria-label="Close preview">&times;</button>
+    <button class="frame-lightbox-nav prev" id="frameLightboxPrev" aria-label="Previous frame">&#8592;</button>
+    <figure class="frame-lightbox-figure">
+      <img id="frameLightboxImg" src="" alt="OopsWish Printable Frame preview">
+      <figcaption class="frame-lightbox-counter" id="frameLightboxCounter">1 / 6</figcaption>
+    </figure>
+    <button class="frame-lightbox-nav next" id="frameLightboxNext" aria-label="Next frame">&#8594;</button>
+  </div>
+
+  <!-- Data and Application Scripts -->
+  <script src="data/config.js"></script>
+  <script src="data/translations.js"></script>
+  <script src="data/templates.js"></script>
+  <script src="data/features.js"></script>
+  <script src="js/language.js"></script>
+  <script src="js/order.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
