@@ -74,7 +74,7 @@ const TEMPLATES_DATA = [
     price: 999,
     isPopular: false,
     image: "assets/templates/birthday/birthday-03.jpg",
-    demoUrl: "https://birthday-03.oopswish.workers.dev/",
+    demoUrl: "https://birthday-03.oopswishbd.workers.dev/",
     descriptionBn: "রঙিন অ্যানিমেশন এবং ব্যক্তিগত ভিডিও মেসেজ প্রেজেন্টেশন।",
     descriptionEn: "Vibrant animations featuring embedded video wishes."
   },
