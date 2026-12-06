@@ -386,6 +386,18 @@
     <button class="frame-lightbox-nav next" id="frameLightboxNext" aria-label="Next frame">&#8594;</button>
   </div>
 
+  <!-- Supabase JS (browser CDN, ES module). Exposes a ready promise used by js/order.js -->
+  <script type="module">
+    window.OOPSWISH_SUPABASE_READY = import("https://esm.sh/@supabase/supabase-js@2")
+      .then(function (mod) {
+        return mod.createClient;
+      })
+      .catch(function (err) {
+        console.error("OopsWish: Supabase JS could not be loaded.", err);
+        throw err;
+      });
+  </script>
+
   <!-- Data and Application Scripts -->
   <script src="data/config.js"></script>
   <script src="data/translations.js"></script>

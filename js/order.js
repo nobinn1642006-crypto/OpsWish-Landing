@@ -1,7 +1,83 @@
 /**
  * OopsWish - Order Modal & Calculation Engine
+ * Orders are submitted to Supabase via the public.submit_order database function.
  */
 let currentSelectedTemplate = null;
+
+// One in-flight request at a time; prevents duplicate orders from repeated clicks.
+let isSubmitting = false;
+let supabaseClientPromise = null;
+
+/**
+ * Lazily creates a single Supabase client. The library is loaded as an ES module
+ * by index.html; the ready promise is cached so we never build two clients.
+ */
+function getSupabaseClient() {
+  if (!supabaseClientPromise) {
+    supabaseClientPromise = (async function () {
+      const ready = window.OOPSWISH_SUPABASE_READY;
+      if (!ready) {
+        const err = new Error("Supabase JS library is not available");
+        err.code = "LIBRARY_UNAVAILABLE";
+        throw err;
+      }
+
+      let createClient;
+      try {
+        createClient = await ready;
+      } catch (loadErr) {
+        const err = new Error("Supabase JS library failed to load");
+        err.code = "LIBRARY_UNAVAILABLE";
+        throw err;
+      }
+
+      const url = OOPSWISH_CONFIG.supabaseUrl;
+      const key = OOPSWISH_CONFIG.supabaseAnonKey;
+
+      if (!url || !key ||
+          url === "YOUR_SUPABASE_URL" || key === "YOUR_SUPABASE_ANON_KEY" ||
+          !/^https:\/\//i.test(url)) {
+        const err = new Error("Supabase credentials are not configured");
+        err.code = "MISSING_CONFIG";
+        throw err;
+      }
+
+      return createClient(url, key, {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+          detectSessionInUrl: false
+        }
+      });
+    })().catch(function (err) {
+      supabaseClientPromise = null; // allow a retry after a failure
+      throw err;
+    });
+  }
+
+  return supabaseClientPromise;
+}
+
+/**
+ * Customer-facing error text. Never includes database messages or identifiers.
+ */
+function orderErrorMessage(kind) {
+  if (kind === "config") {
+    return currentLang === "bn"
+      ? "অর্ডার সার্ভিসটি এখনো সেটআপ করা হয়নি। অনুগ্রহ করে হোয়াটসঅ্যাপে যোগাযোগ করুন।"
+      : "Order service is not set up yet. Please contact us via WhatsApp.";
+  }
+
+  if (kind === "server") {
+    return currentLang === "bn"
+      ? "অর্ডারটি জমা দেওয়া যায়নি। অনুগ্রহ করে আপনার তথ্য যাচাই করে আবার চেষ্টা করুন অথবা হোয়াটসঅ্যাপে জানান।"
+      : "We couldn't place your order. Please check your details and try again, or contact us via WhatsApp.";
+  }
+
+  return currentLang === "bn"
+    ? "সার্ভারে অর্ডার জমা দেওয়া যায়নি। অনুগ্রহ করে আপনার ইন্টারনেট চেক করুন অথবা হোয়াটসঅ্যাপে জানান।"
+    : "Could not submit order. Please check your connection or contact via WhatsApp.";
+}
 
 function openOrderModal(templateId) {
   currentSelectedTemplate = TEMPLATES_DATA.find(t => t.id === templateId) || TEMPLATES_DATA[0];
@@ -31,6 +107,7 @@ function openOrderModal(templateId) {
 
   document.getElementById("modalFormView").style.display = "block";
   document.getElementById("modalSuccessView").style.display = "none";
+  document.getElementById("confirmedOrderId").textContent = "";
   document.getElementById("formAlert").style.display = "none";
 
   const modal = document.getElementById("orderModal");
@@ -80,6 +157,9 @@ document.addEventListener("DOMContentLoaded", function () {
   if (form) form.addEventListener("submit", async function(e) {
     e.preventDefault();
 
+    // A second click while a request is pending must never create another order.
+    if (isSubmitting) return;
+
     const nameInput = document.getElementById("customerName");
     const whatsappInput = document.getElementById("whatsappNumber");
     const alertBox = document.getElementById("formAlert");
@@ -112,6 +192,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const frameCost = isPhysicalFrame ? OOPSWISH_CONFIG.physicalFramePrice : 0;
     const totalBeforeDelivery = currentSelectedTemplate.price + frameCost;
 
+    // Exact payload keys from the existing ordering flow. They match the
+    // camelCase parameters of public.submit_order in Supabase.
     const payload = {
       customerName: nameInput.value.trim(),
       whatsappNumber: phoneClean,
@@ -127,34 +209,50 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
     // Set submitting state
+    isSubmitting = true;
     submitBtn.disabled = true;
     document.getElementById("submitBtnText").textContent = TRANSLATIONS[currentLang].submittingText;
 
     try {
-      const response = await fetch(OOPSWISH_CONFIG.appsScriptUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
+      const client = await getSupabaseClient();
 
-      const result = await response.json();
+      // Supabase RPC: returns { data, error }. data is the generated order id.
+      const { data, error } = await client.rpc("submit_order", payload);
 
-      if (result.status === "success") {
-        document.getElementById("confirmedOrderId").textContent = result.orderId;
-        document.getElementById("modalFormView").style.display = "none";
-        document.getElementById("modalSuccessView").style.display = "block";
-        document.getElementById("orderForm").reset();
-      } else {
-        throw new Error(result.message || "Failed to save order");
+      if (error) {
+        const err = new Error("Order insertion failed");
+        err.code = "RPC_ERROR";
+        throw err;
       }
+
+      // Never show success for an unexpected/malformed response.
+      if (typeof data !== "string" || !/^OW-\d{5,}$/.test(data)) {
+        const err = new Error("Unexpected order response");
+        err.code = "UNEXPECTED_RESPONSE";
+        throw err;
+      }
+
+      document.getElementById("confirmedOrderId").textContent = data;
+      document.getElementById("modalFormView").style.display = "none";
+      document.getElementById("modalSuccessView").style.display = "block";
+      document.getElementById("orderForm").reset();
     } catch (err) {
+      // Internal details stay in the console; customers see a friendly message.
       console.error("Order submission error:", err);
+
+      const code = err && err.code;
+      let kind = "connection";
+      if (code === "MISSING_CONFIG") {
+        kind = "config";
+      } else if (code === "RPC_ERROR" || code === "UNEXPECTED_RESPONSE") {
+        kind = "server";
+      }
+
       alertBox.className = "form-alert error";
       alertBox.style.display = "block";
-      alertBox.textContent = currentLang === "bn" 
-        ? "সার্ভারে অর্ডার জমা দেওয়া যায়নি। অনুগ্রহ করে আপনার ইন্টারনেট চেক করুন অথবা হোয়াটসঅ্যাপে জানান।" 
-        : "Could not submit order. Please check your connection or contact via WhatsApp.";
+      alertBox.textContent = orderErrorMessage(kind);
     } finally {
+      isSubmitting = false;
       submitBtn.disabled = false;
       document.getElementById("submitBtnText").textContent = TRANSLATIONS[currentLang].btnSubmitOrder;
     }

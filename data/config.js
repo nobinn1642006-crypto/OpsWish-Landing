@@ -1,6 +1,6 @@
 /**
  * OopsWish - Central Configuration File
- * Easily edit store settings, contact info, and Google Apps Script backend URL here.
+ * Easily edit store settings, contact info, and Supabase connection settings here.
  */
 const OOPSWISH_CONFIG = {
   brandName: "OopsWish",
@@ -13,8 +13,16 @@ const OOPSWISH_CONFIG = {
   // Struck-through reference price shown for products currently priced at ৳999
   originalPrice: 1400,
   
-  // REPLACE this with your Google Apps Script Web App Deployment URL
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbwstYuq1XnzECGrtBVAYJlSPH2f4sZngSBcO5IFlfQ10KKWR8ODYp8jlZ8mRhqYzcfAWw/exec"
+  // ------------------------------------------------------------------
+  // Supabase — replace BOTH placeholders with your own project values.
+  // Project URL:  Supabase Dashboard -> Project Settings -> API -> Project URL
+  // Publishable / anon key: same page -> "Project API keys"
+  //
+  // ONLY use the publishable (anon) key here. NEVER put a service_role
+  // key or any other secret in frontend JavaScript.
+  // ------------------------------------------------------------------
+  supabaseUrl: "https://bjkjtrpffjqyixoqkgdi.supabase.co",
+  supabaseAnonKey: "sb_publishable_CkRe_MBMgrVuRhOQOK3gTw_3Lf1C6zB"
 };
 
 /**
