@@ -10,7 +10,34 @@ const OOPSWISH_CONFIG = {
   facebookPage: "https://facebook.com/oopswish",
   currencySymbol: "৳",
   physicalFramePrice: 399,
+  // Struck-through reference price shown for products currently priced at ৳999
+  originalPrice: 1400,
   
   // REPLACE this with your Google Apps Script Web App Deployment URL
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbwstYuq1XnzECGrtBVAYJlSPH2f4sZngSBcO5IFlfQ10KKWR8ODYp8jlZ8mRhqYzcfAWw/exec"
 };
+
+/**
+ * Returns the struck-through reference price for a product, or null if it has none.
+ * Currently every product priced at ৳999 is shown as discounted from ৳1400.
+ */
+function getOriginalPrice(price) {
+  return Number(price) === 999 ? OOPSWISH_CONFIG.originalPrice : null;
+}
+
+/**
+ * Shared price markup used by product cards and the order summary.
+ * Renders the payable price bold/in-theme, with the reference price muted and
+ * crossed out immediately before it (e.g. ৳1400 ৳999).
+ * The payable amount itself is always the first argument; originalPrice is display-only.
+ */
+function renderPriceHTML(currentPrice, originalPrice, showTag = true) {
+  const symbol = OOPSWISH_CONFIG.currencySymbol;
+  const refPrice = originalPrice === undefined ? getOriginalPrice(currentPrice) : originalPrice;
+  const currentHtml = `<span class="price price-current">${symbol}${currentPrice}</span>`;
+  if (!refPrice) return currentHtml;
+  const lang = typeof currentLang !== "undefined" ? currentLang : "bn";
+  const tagLabel = (typeof TRANSLATIONS !== "undefined" && TRANSLATIONS[lang] && TRANSLATIONS[lang].priceDiscountTag) || "অফার";
+  const tagHtml = showTag ? `<span class="price-discount-tag">${tagLabel}</span>` : "";
+  return `<span class="price-wrap"><span class="price-original">${symbol}${refPrice}</span>${currentHtml}${tagHtml}</span>`;
+}

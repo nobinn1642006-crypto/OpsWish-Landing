@@ -16,7 +16,7 @@ function openOrderModal(templateId) {
 
   document.getElementById("modalTemplateName").textContent = displayName;
   document.getElementById("modalTemplateCategory").textContent = currentSelectedTemplate.category.toUpperCase();
-  document.getElementById("modalTemplatePrice").textContent = `${OOPSWISH_CONFIG.currencySymbol}${currentSelectedTemplate.price}`;
+  document.getElementById("modalTemplatePrice").innerHTML = renderPriceHTML(currentSelectedTemplate.price);
 
   const demoLink = document.getElementById("modalDemoLink");
   if (currentSelectedTemplate.demoUrl) {
@@ -51,9 +51,11 @@ function calculateOrderTotal() {
   const isFrameChecked = document.getElementById("physicalFrameCheckbox").checked;
   const frameCost = isFrameChecked ? OOPSWISH_CONFIG.physicalFramePrice : 0;
   const total = currentSelectedTemplate.price + frameCost;
+  const originalPrice = getOriginalPrice(currentSelectedTemplate.price);
+  const originalTotal = originalPrice ? originalPrice + frameCost : null;
 
   document.getElementById("modalFrameCalc").textContent = `${OOPSWISH_CONFIG.currencySymbol}${frameCost}`;
-  document.getElementById("modalTotalPrice").textContent = `${OOPSWISH_CONFIG.currencySymbol}${total}`;
+  document.getElementById("modalTotalPrice").innerHTML = renderPriceHTML(total, originalTotal, false);
 }
 
 document.addEventListener("DOMContentLoaded", function () {

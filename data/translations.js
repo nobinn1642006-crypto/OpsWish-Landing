@@ -23,6 +23,7 @@ const TRANSLATIONS = {
     filterBirthday: "Birthday (বার্থডে)",
     filterAnniversary: "Anniversary (অ্যানিভার্সারি)",
     popularBadge: "স্পেশাল কালেকশন ★",
+    priceDiscountTag: "অফার",
     btnLiveDemo: "লাইভ ডেমো",
     btnOrderNow: "অর্ডার করুন",
 
@@ -105,6 +106,7 @@ const TRANSLATIONS = {
     filterBirthday: "Birthday",
     filterAnniversary: "Anniversary",
     popularBadge: "Special Collection ★",
+    priceDiscountTag: "OFFER",
     btnLiveDemo: "Live Demo",
     btnOrderNow: "Order Now",
 

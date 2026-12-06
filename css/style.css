@@ -521,16 +521,48 @@ body[data-lang="en"] .hero-title {
 }
 
 .template-price-row {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   margin-bottom: 18px;
 }
 
-.template-price-row .price {
-  font-size: 1.6rem;
+.price-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.price-original {
+  color: #DC2626;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+.price-current {
+  color: #047857;
+  font-weight: 800;
+}
+
+.price-discount-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: #D1FAE5;
+  color: #047857;
+  font-size: 0.7rem;
   font-weight: 700;
-  color: var(--color-primary);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.template-price-row .price {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #047857;
 }
 
 .template-actions {
@@ -1069,6 +1101,18 @@ body[data-lang="en"] .hero-title {
   margin-bottom: 4px;
 }
 
+.summary-line .price,
+.total-row .price {
+  color: #047857;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.summary-line .price-original,
+.total-row .price-original {
+  font-size: 1rem;
+}
+
 .summary-demo-link {
   margin-top: 6px;
   font-size: 0.85rem;
@@ -1162,7 +1206,7 @@ body[data-lang="en"] .hero-title {
 }
 
 .total-row strong {
-  color: var(--color-primary);
+  color: #047857;
 }
 
 .delivery-status-note {

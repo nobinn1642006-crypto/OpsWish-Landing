@@ -31,7 +31,7 @@ function renderTemplates(filter = "proposal") {
         <h3 class="template-name">${name}</h3>
         <p class="template-desc">${desc}</p>
         <div class="template-price-row">
-          <span class="price">${OOPSWISH_CONFIG.currencySymbol}${tmpl.price}</span>
+          ${renderPriceHTML(tmpl.price)}
         </div>
         <div class="template-actions">
           <a href="${tmpl.demoUrl || '#'}" target="_blank" rel="noopener" class="btn btn-outline">
