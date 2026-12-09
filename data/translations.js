@@ -86,8 +86,8 @@ const TRANSLATIONS = {
     modalDemoPreview: "🔍 Live Preview দেখুন",
 
     // Marketing consent banner
-    consentTitle: "কুকি ও মার্কেটিং ট্র্যাকিং",
-    consentText: "আমরা আপনার অর্ডার অভিজ্ঞতা উন্নত করতে এবং Meta-এর মাধ্যমে আমাদের বিজ্ঞাপন পরিমাপ করতে কুকি ব্যবহার করতে চাই। আপনি সম্মতি দিতে বা প্রত্যাখ্যাত করতে পারেন—অর্ডার করা যেকোনো সময় সম্ভব।",
+    consentTitle: "আমরা আপনার গোপনীয়তাকে গুরুত্ব দিই।",
+    consentText: "আপনার অভিজ্ঞতা আরও ভালো করতে আমরা কুকিজ এবং অনুরূপ প্রযুক্তি ব্যবহার করি।",
     consentAccept: "সম্মতি দিন",
     consentReject: "প্রত্যাখ্যা করুন",
     consentSettings: "কুকি সেটিংস"
