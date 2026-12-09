@@ -12,6 +12,13 @@ const OOPSWISH_CONFIG = {
   physicalFramePrice: 399,
   // Struck-through reference price shown for products currently priced at ৳999
   originalPrice: 1400,
+
+  // ------------------------------------------------------------------
+  // Meta Pixel (browser-side only).
+  // The Pixel is injected by js/meta-pixel.js AFTER the visitor grants
+  // marketing consent. No CAPI access token belongs in this file.
+  // ------------------------------------------------------------------
+  metaPixelId: "29846782784925400",
   
   // ------------------------------------------------------------------
   // Supabase — replace BOTH placeholders with your own project values.

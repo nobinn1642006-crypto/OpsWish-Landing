@@ -1246,6 +1246,89 @@ body[data-lang="en"] .hero-title {
   margin-left: 6px;
 }
 
+/* ==================== MARKETING CONSENT BANNER ==================== */
+/* Small, non-blocking bottom bar. Sits above the header but below the order
+   modal / lightbox, so it can never block ordering. */
+.footer-consent-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #FDA4AF;
+  font-family: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer-consent-link:hover {
+  color: #FFFFFF;
+}
+
+.consent-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 500;
+  display: none;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -8px 30px rgba(30, 27, 75, 0.12);
+  padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+}
+
+.consent-banner.visible {
+  display: block;
+}
+
+.consent-banner[hidden] {
+  display: none !important;
+}
+
+.consent-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.consent-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.consent-copy strong {
+  display: block;
+  color: var(--color-midnight);
+  font-size: 0.98rem;
+}
+
+.consent-copy p {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+.consent-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.consent-btn {
+  min-width: 120px;
+  min-height: 42px;
+  padding: 9px 18px;
+  font-size: 0.9rem;
+}
+
 /* ==================== RESPONSIVE QUERIES ==================== */
 @media (max-width: 1100px) {
   .desktop-nav {

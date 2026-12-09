@@ -20,6 +20,7 @@ function renderTemplates(filter = "proposal") {
 
     const card = document.createElement("div");
     card.className = `template-card ${isPriority ? 'is-priority' : ''}`;
+    card.dataset.templateId = tmpl.id; // used for consent-gated ViewContent tracking
     
     card.innerHTML = `
       ${tmpl.isPopular ? `<span class="badge-popular">${TRANSLATIONS[currentLang].popularBadge}</span>` : ''}
@@ -91,6 +92,23 @@ document.querySelectorAll(".category-filter-bar .filter-btn").forEach(btn => {
     renderTemplates(activeCategoryFilter);
   });
 });
+
+// Meta Pixel: ViewContent on a meaningful template view (Live Demo click).
+// Delegated so it keeps working after language switches / filter re-renders.
+// Order Now clicks are tracked inside openOrderModal() in order.js.
+const templatesGrid = document.getElementById("templatesGrid");
+if (templatesGrid) {
+  templatesGrid.addEventListener("click", function (e) {
+    const demoLink = e.target.closest(".template-actions a");
+    if (!demoLink) return;
+    const card = demoLink.closest(".template-card");
+    if (!card || !card.dataset.templateId) return;
+    const tmpl = TEMPLATES_DATA.find(t => t.id === card.dataset.templateId);
+    if (tmpl && window.OOPSWISH_TRACKING) {
+      window.OOPSWISH_TRACKING.viewContent(tmpl, "live_demo");
+    }
+  });
+}
 
 // Mobile Hamburger Toggle
 const mobileToggle = document.getElementById("mobileToggle");

@@ -114,6 +114,14 @@ function openOrderModal(templateId) {
   modal.classList.add("active");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+
+  // Consent-gated Meta Pixel events for this actual modal open.
+  // Selecting a birthday/anniversary template counts as ViewContent;
+  // opening the order form is InitiateCheckout. Both dedupe internally.
+  if (window.OOPSWISH_TRACKING) {
+    window.OOPSWISH_TRACKING.viewContent(currentSelectedTemplate, "order_now");
+    window.OOPSWISH_TRACKING.initiateCheckout(currentSelectedTemplate);
+  }
 }
 
 function closeOrderModal() {
@@ -159,6 +167,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // A second click while a request is pending must never create another order.
     if (isSubmitting) return;
+
+    // Custom intent event only — fired on the real submit attempt, before the
+    // database call. It is NOT a Lead and NOT a Purchase.
+    if (window.OOPSWISH_TRACKING) {
+      window.OOPSWISH_TRACKING.submitOrderClick(currentSelectedTemplate);
+    }
 
     const nameInput = document.getElementById("customerName");
     const whatsappInput = document.getElementById("whatsappNumber");
@@ -230,6 +244,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const err = new Error("Unexpected order response");
         err.code = "UNEXPECTED_RESPONSE";
         throw err;
+      }
+
+      // Lead ONLY after Supabase confirms the insert. The server-generated
+      // order id is passed as Meta's eventID; no fabricated id is ever used.
+      if (window.OOPSWISH_TRACKING) {
+        window.OOPSWISH_TRACKING.lead(data, currentSelectedTemplate, totalBeforeDelivery);
       }
 
       document.getElementById("confirmedOrderId").textContent = data;

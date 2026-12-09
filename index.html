@@ -270,9 +270,26 @@
     <div class="footer-bottom">
       <div class="container">
         <p data-i18n="copyrightText">© 2026 all copy rights reserved Made with love in Bangladesh.</p>
+        <button type="button" class="footer-consent-link" id="consentSettingsBtn" data-i18n="consentSettings">কুকি সেটিংস</button>
       </div>
     </div>
   </footer>
+
+  <!-- ==================== MARKETING CONSENT BANNER ==================== -->
+  <!-- Hidden by default; shown by js/meta-pixel.js until a choice is stored.
+       No Meta Pixel script is present in the page before consent is granted. -->
+  <div class="consent-banner" id="consentBanner" role="dialog" aria-label="Marketing consent" hidden>
+    <div class="consent-inner">
+      <div class="consent-copy">
+        <strong id="consentTitle" data-i18n="consentTitle">কুকি ও মার্কেটিং ট্র্যাকিং</strong>
+        <p id="consentText" data-i18n="consentText">আমরা আপনার অর্ডার অভিজ্ঞতা উন্নত করতে এবং Meta-এর মাধ্যমে আমাদের বিজ্ঞাপন পরিমাপ করতে কুকি ব্যবহার করতে চাই।</p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-outline consent-btn" id="consentRejectBtn" data-i18n="consentReject">প্রত্যাখ্যা করুন</button>
+        <button type="button" class="btn btn-primary consent-btn" id="consentAcceptBtn" data-i18n="consentAccept">সম্মতি দিন</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== ORDER MODAL ==================== -->
   <div class="modal-overlay" id="orderModal" aria-hidden="true" role="dialog">
@@ -404,6 +421,7 @@
   <script src="data/templates.js"></script>
   <script src="data/features.js"></script>
   <script src="js/language.js"></script>
+  <script src="js/meta-pixel.js"></script>
   <script src="js/order.js"></script>
   <script src="js/main.js"></script>
 </body>
