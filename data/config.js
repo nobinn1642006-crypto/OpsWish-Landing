@@ -5,8 +5,8 @@
 const OOPSWISH_CONFIG = {
   brandName: "OopsWish",
   tagline: "ভালোবাসা ও যত্নে তৈরি ♡",
-  whatsappNumber: "+8801569136184",
-  whatsappDisplay: "+880 1569-136184",
+  whatsappNumber: "+8801341078165",
+  whatsappDisplay: "+880 1341078165",
   facebookPage: "https://facebook.com/oopswish",
   currencySymbol: "৳",
   physicalFramePrice: 399,

@@ -145,7 +145,7 @@ function sendCustomerConfirmationEmail(orderId, data) {
         <p style="font-size: 13px; color: #78350F;">* ডেলিভারি চার্জ আপনার লোকেশন ও কুরিয়ার সার্ভিসের ভিত্তিতে ফোনে নিশ্চিত করা হবে।</p>
       </div>
 
-      <p>যেকোনো প্রয়োজনে আমাদের সরাসরি হোয়াটসঅ্যাপে মেসেজ করতে পারেন: <a href="https://wa.me/8801569136184">+880 1569-136184</a></p>
+      <p>যেকোনো প্রয়োজনে আমাদের সরাসরি হোয়াটসঅ্যাপে মেসেজ করতে পারেন: <a href="https://wa.me/8801341078165">+880 1341078165</a></p>
       <p style="text-align: center; color: #881337; margin-top: 25px;">ভালোবাসায়,<br/><strong>OopsWish Team</strong></p>
     </div>
   `;

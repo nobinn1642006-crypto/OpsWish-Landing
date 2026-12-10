@@ -1,6 +1,7 @@
 /**
  * OopsWish - Order Modal & Calculation Engine
- * Orders are submitted to Supabase via the public.submit_order database function.
+ * Orders are submitted to Supabase via public.submit_order_with_capi, which
+ * calls the unchanged public.submit_order and issues a one-time CAPI credential.
  */
 let currentSelectedTemplate = null;
 
@@ -222,6 +223,35 @@ document.addEventListener("DOMContentLoaded", function () {
       totalBeforeDelivery: totalBeforeDelivery
     };
 
+    // Consent is recorded with the order as an auditable value read from the
+    // existing tracking API. It is NOT cryptographic proof of the user's action.
+    // Context capture is best effort: a CAPI helper failure can never block an
+    // order, so fall back to empty context values.
+    var capiContext = { fbp: "", fbc: "", clientUserAgent: "", eventSourceUrl: "" };
+    try {
+      if (window.OOPSWISH_CAPI && typeof window.OOPSWISH_CAPI.captureCapiContext === "function") {
+        var captured = window.OOPSWISH_CAPI.captureCapiContext();
+        if (captured && typeof captured === "object") {
+          capiContext = {
+            fbp: typeof captured.fbp === "string" ? captured.fbp : "",
+            fbc: typeof captured.fbc === "string" ? captured.fbc : "",
+            clientUserAgent: typeof captured.clientUserAgent === "string" ? captured.clientUserAgent : "",
+            eventSourceUrl: typeof captured.eventSourceUrl === "string" ? captured.eventSourceUrl : ""
+          };
+        }
+      }
+    } catch (contextErr) {
+      capiContext = { fbp: "", fbc: "", clientUserAgent: "", eventSourceUrl: "" };
+    }
+
+    payload.marketingConsent =
+      window.OOPSWISH_TRACKING && typeof window.OOPSWISH_TRACKING.hasConsent === "function"
+        && window.OOPSWISH_TRACKING.hasConsent() ? "granted" : "denied";
+    payload.fbp = capiContext.fbp;
+    payload.fbc = capiContext.fbc;
+    payload.clientUserAgent = capiContext.clientUserAgent;
+    payload.eventSourceUrl = capiContext.eventSourceUrl;
+
     // Set submitting state
     isSubmitting = true;
     submitBtn.disabled = true;
@@ -230,8 +260,10 @@ document.addEventListener("DOMContentLoaded", function () {
     try {
       const client = await getSupabaseClient();
 
-      // Supabase RPC: returns { data, error }. data is the generated order id.
-      const { data, error } = await client.rpc("submit_order", payload);
+      // Supabase RPC: returns { data, error }. data is a JSON object holding
+      // the generated order id and, when consent was granted, a one-time CAPI
+      // credential. A plain OW- string is accepted for backward compatibility.
+      const { data, error } = await client.rpc("submit_order_with_capi", payload);
 
       if (error) {
         const err = new Error("Order insertion failed");
@@ -239,8 +271,20 @@ document.addEventListener("DOMContentLoaded", function () {
         throw err;
       }
 
+      let orderId = "";
+      let capiCredential = "";
+      let capiConsent = "";
+      if (data && typeof data === "object" && !Array.isArray(data)) {
+        orderId = typeof data.orderId === "string" ? data.orderId : "";
+        capiConsent = typeof data.consent === "string" ? data.consent : "";
+        capiCredential = typeof data.capiCredential === "string" ? data.capiCredential : "";
+      } else if (typeof data === "string") {
+        // Backward compatibility with a plain order-id response.
+        orderId = data;
+      }
+
       // Never show success for an unexpected/malformed response.
-      if (typeof data !== "string" || !/^OW-\d{5,}$/.test(data)) {
+      if (!/^OW-\d{5,}$/.test(orderId)) {
         const err = new Error("Unexpected order response");
         err.code = "UNEXPECTED_RESPONSE";
         throw err;
@@ -249,16 +293,34 @@ document.addEventListener("DOMContentLoaded", function () {
       // Lead ONLY after Supabase confirms the insert. The server-generated
       // order id is passed as Meta's eventID; no fabricated id is ever used.
       if (window.OOPSWISH_TRACKING) {
-        window.OOPSWISH_TRACKING.lead(data, currentSelectedTemplate, totalBeforeDelivery);
+        window.OOPSWISH_TRACKING.lead(orderId, currentSelectedTemplate, totalBeforeDelivery);
       }
 
-      document.getElementById("confirmedOrderId").textContent = data;
+      document.getElementById("confirmedOrderId").textContent = orderId;
       document.getElementById("modalFormView").style.display = "none";
       document.getElementById("modalSuccessView").style.display = "block";
       document.getElementById("orderForm").reset();
+
+      // Isolated, fire-and-forget CAPI dispatch after success is visible.
+      // Dispatch only when the RPC reports granted consent AND issued a
+      // credential; denied consent or a missing credential means no CAPI event.
+      // dispatchCapiLead() swallows all errors; it cannot affect the order.
+      if (capiConsent === "granted" && capiCredential && window.OOPSWISH_CAPI &&
+          typeof window.OOPSWISH_CAPI.dispatchCapiLead === "function") {
+        try {
+          void window.OOPSWISH_CAPI.dispatchCapiLead(capiCredential);
+        } catch (dispatchErr) {
+          // Fixed string only: error objects can contain request details.
+          console.warn("OopsWish CAPI: dispatch skipped");
+        } finally {
+          capiCredential = "";
+        }
+      }
+      capiConsent = "";
     } catch (err) {
-      // Internal details stay in the console; customers see a friendly message.
-      console.error("Order submission error:", err);
+      // Only the error code is logged; raw error objects can contain request
+      // details. Customers see a friendly message.
+      console.error("Order submission error:", err && err.code ? err.code : "unknown");
 
       const code = err && err.code;
       let kind = "connection";

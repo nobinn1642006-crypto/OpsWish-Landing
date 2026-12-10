@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | OopsWish</title>
+  <meta name="description" content="Learn how OopsWish collects, uses, stores and protects your information.">
+
+  <!-- Fonts: same as the homepage (Hind Siliguri for Bengali, Poppins for English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-lang="en">
+
+  <!-- ==================== HEADER & NAVBAR ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo" aria-label="OopsWish Home">
+        <span class="logo-heart">♡</span>
+        <span class="logo-text">Oops<span>Wish</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html" aria-current="page">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-primary nav-cta">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PRIVACY POLICY CONTENT ==================== -->
+  <main class="policy-main">
+    <div class="container policy-container">
+      <a href="index.html" class="policy-back-link">&larr; Back to Home</a>
+
+      <div class="policy-card">
+        <h1 class="policy-title">Privacy Policy</h1>
+        <p class="policy-intro">
+          This page explains, in simple terms, how OopsWish handles your information when you use our website.
+        </p>
+
+        <div class="policy-sections">
+          <section class="policy-section">
+            <h2>Information We Collect</h2>
+            <p>We collect information you provide when placing an order, such as your name and phone number.</p>
+          </section>
+
+          <section class="policy-section">
+            <h2>How We Use Your Information</h2>
+            <p>We use your information to process orders, communicate with customers and improve our services.</p>
+          </section>
+
+          <section class="policy-section">
+            <h2>Cookies &amp; Tracking</h2>
+            <p>We use cookies and similar technologies, including Meta Pixel, to understand website activity and measure advertising performance. Tracking is managed according to applicable privacy requirements and your preferences.</p>
+          </section>
+
+          <section class="policy-section">
+            <h2>Data Storage &amp; Sharing</h2>
+            <p>Order information is securely stored using Supabase. We may share relevant information with service providers when necessary to operate our services.</p>
+          </section>
+
+          <section class="policy-section">
+            <h2>Data Security</h2>
+            <p>We take reasonable measures to protect your personal information.</p>
+          </section>
+
+          <section class="policy-section">
+            <h2>Your Privacy Choices</h2>
+            <p>You can manage your marketing tracking preferences through the Cookie Settings option on our website.</p>
+          </section>
+
+          <section class="policy-section">
+            <h2>Contact Us</h2>
+            <p>For privacy-related questions, please contact us through our website.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="brand-logo footer-logo">
+          <span class="logo-heart">♡</span>
+          <span class="logo-text">Oops<span>Wish</span></span>
+        </a>
+        <p class="footer-tagline">Made with love and care ♡</p>
+        <p class="footer-desc">
+          OopsWish — a platform for creating memorable digital surprises and gifts for the people you love.
+        </p>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Connect</h4>
+        <p>WhatsApp: <a href="https://wa.me/8801341078165" target="_blank" rel="noopener">+880 1341078165</a></p>
+        <p>Facebook: <a href="https://facebook.com/oopswish" target="_blank" rel="noopener">OopsWish Official</a></p>
+        <p>Service: Whole Bangladesh Delivery</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 all copy rights reserved Made with love in Bangladesh.</p>
+        <button type="button" class="footer-consent-link" id="consentSettingsBtn">Cookie Settings</button>
+        <span aria-hidden="true"> &bull; </span>
+        <a href="privacy-policy.html" class="footer-consent-link" aria-current="page">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MARKETING CONSENT BANNER ==================== -->
+  <!-- Same consent UI as the homepage; controlled by the unchanged js/meta-pixel.js -->
+  <div class="consent-banner" id="consentBanner" role="dialog" aria-label="Marketing consent" hidden>
+    <div class="consent-inner">
+      <div class="consent-copy">
+        <strong id="consentTitle">We care about your privacy.</strong>
+        <p id="consentText">We use cookies and similar technologies to improve your experience.</p>
+      </div>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-outline consent-btn" id="consentRejectBtn">Reject</button>
+        <button type="button" class="btn btn-primary consent-btn" id="consentAcceptBtn">Accept</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Config + unchanged consent/pixel script (no order or Supabase logic on this page) -->
+  <script src="data/config.js"></script>
+  <script src="js/meta-pixel.js"></script>
+</body>
+</html>
